@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The One-Person Digital Marketing Agency Playbook</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  /* === @page + universal print color fidelity ============================ */
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* === Tokens (re-skin per subject — Entrepreneur/Business palette) ===== */
+  :root {
+    --ink:      #1a1a2e;
+    --ink-2:    #2d2d44;
+    --ink-3:    #5a5a7a;
+    --ink-4:    #8686a6;
+    --hairline: #e0e0f0;
+    --rule:     #c8c8e0;
+    --surface:  #ffffff;
+    --mute:     #f5f5fa;
+    --accent:   #e8a020;
+    --accent-2: #f5b042;
+    --cover-1:  #1a1a2e;
+    --cover-2:  #252540;
+    --cover-3:  #2d2d52;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                 "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--surface);
+    font-size: 10.5pt; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .content { padding: 14mm 12mm; }
+  .page-break  { page-break-after: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* === Cover (full-bleed gradient hero) ================================== */
+  .cover {
+    height: 268mm;
+    background: linear-gradient(145deg, var(--cover-1) 0%, var(--cover-2) 50%, var(--cover-3) 100%);
+    color: #fff; padding: 30mm 18mm; position: relative; overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -80px; right: -80px;
+    width: 450px; height: 450px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.25), transparent 70%);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -120px; left: -120px;
+    width: 550px; height: 550px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,176,66,0.15), transparent 70%);
+  }
+  .cover-tag {
+    display: inline-block; padding: 6px 14px; border: 1px solid rgba(232,160,32,0.5);
+    border-radius: 20px; font-size: 10pt; letter-spacing: 2px; opacity: 0.9;
+    background: rgba(232,160,32,0.15);
+  }
+  .cover h1 {
+    font-size: 34pt; font-weight: 700; margin: 28px 0 18px; line-height: 1.15;
+    letter-spacing: -1px; position: relative; z-index: 2;
+  }
+  .cover .subtitle {
+    font-size: 12pt; opacity: 0.85; max-width: 520px;
+    line-height: 1.7; position: relative; z-index: 2;
+  }
+  .cover-meta {
+    position: absolute; bottom: 30mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: flex-end; z-index: 2;
+  }
+  .meta-stats { display: flex; gap: 32px; }
+  .meta-stat .num { font-size: 26pt; font-weight: 700; line-height: 1; color: var(--accent); }
+  .meta-stat .lbl { font-size: 9pt; opacity: 0.7; margin-top: 4px; letter-spacing: 1px; }
+  .cover-info { text-align: right; opacity: 0.7; font-size: 9pt; line-height: 1.8; }
+
+  /* === Section header (eyebrow + H2 + accent rule) ======================= */
+  h2.section {
+    font-size: 20pt; font-weight: 700; margin: 0 0 4px;
+    color: var(--ink); letter-spacing: -0.5px;
+  }
+  .section-num {
+    display: inline-block; font-size: 10pt; font-weight: 600;
+    color: var(--accent); letter-spacing: 3px; margin-bottom: 8px;
+  }
+  .section-line {
+    width: 50px; height: 3px; background: var(--accent);
+    border-radius: 2px; margin: 12px 0 24px;
+  }
+  h3 { font-size: 13pt; font-weight: 600; margin: 22px 0 10px; color: var(--ink); letter-spacing: -0.3px; }
+  h3 .num { color: var(--ink-4); font-weight: 500; margin-right: 8px; }
+  p { margin: 8px 0; }
+  .lead {
+    font-size: 11pt; color: var(--ink-2); line-height: 1.75;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(232,160,32,0.06), transparent);
+    padding: 14px 16px; border-radius: 4px; margin: 16px 0 22px;
+  }
+
+  /* === KPI grid (4-up with 4 color variants) ============================= */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+  .kpi {
+    padding: 14px; border-radius: 12px;
+    background: linear-gradient(135deg, #f5f5f7, #ebebef);
+    border: 1px solid var(--rule);
+  }
+  .kpi.blue   { background: linear-gradient(135deg, #e3f0ff, #d4e6ff); border-color: #b8d4ff; }
+  .kpi.green  { background: linear-gradient(135deg, #e8f7ee, #d4f0e0); border-color: #b3e0c2; }
+  .kpi.orange { background: linear-gradient(135deg, #fff0e0, #ffe0c4); border-color: #ffc89b; }
+  .kpi.purple { background: linear-gradient(135deg, #f0e8ff, #e2d4ff); border-color: #c9b3ff; }
+  .kpi .label { font-size: 8.5pt; color: var(--ink-3); letter-spacing: 0.5px;
+                text-transform: uppercase; font-weight: 500; }
+  .kpi .value { font-size: 22pt; font-weight: 700; color: var(--ink); line-height: 1.1; margin-top: 4px; }
+  .kpi .unit  { font-size: 11pt; color: var(--ink-3); margin-left: 2px; font-weight: 500; }
+  .kpi .desc  { font-size: 8.5pt; color: var(--ink-3); margin-top: 4px; }
+
+  /* === Chart card (every chart MUST be wrapped in .avoid-break) ========== */
+  .chart-card {
+    background: #fff; border: 1px solid var(--hairline);
+    border-radius: 12px; padding: 16px; margin: 18px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .chart-title {
+    font-size: 11pt; font-weight: 600; color: var(--ink);
+    margin: 0 0 4px; display: flex; align-items: center; gap: 8px;
+  }
+  .chart-title::before {
+    content: ""; width: 4px; height: 14px; background: var(--accent); border-radius: 2px;
+  }
+  .chart-sub  { font-size: 9pt; color: var(--ink-4); margin: 0 0 12px; padding-left: 12px; }
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap.tall  { height: 340px; }
+  .chart-wrap.short { height: 180px; }
+
+  /* === Reference data table + 5-level pill badges ======================== */
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 9pt;
+    margin: 12px 0; background: #fff;
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--hairline);
+  }
+  table.data thead th {
+    background: linear-gradient(180deg, #f5f5f7, #ebebef);
+    padding: 9px 10px; text-align: left;
+    font-weight: 600; color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    font-size: 8.5pt; letter-spacing: 0.3px;
+  }
+  table.data tbody td { padding: 7px 10px; border-bottom: 1px solid var(--mute); color: var(--ink-2); }
+  table.data tbody tr:last-child td { border-bottom: 0; }
+  table.data tbody tr:nth-child(even) { background: #fbfbfd; }
+  table.data tbody td.bold { font-weight: 600; color: var(--ink); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 8pt; font-weight: 500; }
+  .pill-bad  { background: #ffebee; color: #c62828; }
+  .pill-warn { background: #fff3e0; color: #e65100; }
+  .pill-ok   { background: #e8f5e9; color: #2e7d32; }
+  .pill-good { background: #e3f2fd; color: #1565c0; }
+  .pill-best { background: #f3e5f5; color: #6a1b9a; }
+
+  /* === Versus comparison cards =========================================== */
+  .versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+            align-items: stretch; margin: 16px 0; }
+  .vs-card { padding: 16px; border-radius: 12px; border: 1px solid; }
+  .vs-card.apple  { background: linear-gradient(160deg, #fff8e6, #fff); border-color: var(--accent); }
+  .vs-card.nvidia { background: linear-gradient(160deg, #f0f9ec, #fff); border-color: #c5e0a5; }
+  .vs-divider { display: flex; align-items: center; justify-content: center;
+                font-size: 16pt; font-weight: 700; color: var(--ink-4); }
+  .vs-card h4   { margin: 0 0 8px; font-size: 13pt; font-weight: 700; }
+  .vs-card.apple  h4 { color: #b8860b; }
+  .vs-card.nvidia h4 { color: #5a8a3a; }
+  .vs-card .tag { display: inline-block; font-size: 8pt; padding: 2px 8px;
+                  border-radius: 10px; background: rgba(232,160,32,0.15); margin-bottom: 6px; }
+  .vs-card ul   { margin: 8px 0 0; padding-left: 18px; font-size: 9.5pt; line-height: 1.7; }
+
+  /* === Recommend triple (entry / recommended / premium) ================== */
+  .recommend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .rec-card { padding: 16px; border-radius: 12px; border: 1px solid; position: relative; }
+  .rec-card .level { display: inline-block; padding: 2px 10px; border-radius: 12px;
+                     font-size: 8pt; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .rec-card.entry     { background: #f0f7ff; border-color: #b8d4ff; }
+  .rec-card.entry .level     { background: #007AFF; color: #fff; }
+  .rec-card.recommend { background: #fff8e6; border-color: var(--accent); }
+  .rec-card.recommend .level { background: var(--accent); color: #fff; }
+  .rec-card.premium   { background: #fdf4ff; border-color: #d9b8ff; }
+  .rec-card.premium .level   { background: #9333ea; color: #fff; }
+  .rec-card h4    { margin: 0 0 6px; font-size: 11pt; font-weight: 700; color: var(--ink); }
+  .rec-card .price{ font-size: 9pt; color: var(--ink-3); margin-bottom: 8px; font-weight: 500; }
+  .rec-card .desc { font-size: 9pt; color: var(--ink-2); line-height: 1.6; }
+
+  /* === Insight callout (yellow takeaway) ================================= */
+  .insight {
+    background: linear-gradient(135deg, #fff8e1, #fff3c4);
+    border: 1px solid #ffe082;
+    border-radius: 10px; padding: 12px 16px; margin: 16px 0; font-size: 10pt;
+  }
+  .insight .label {
+    display: inline-block; font-weight: 700; color: #b8860b;
+    font-size: 9pt; letter-spacing: 1px; margin-right: 8px;
+  }
+
+  /* === Dark conclusion blocks + takeaways ================================ */
+  .conclusion {
+    background: linear-gradient(135deg, #1a1a2e, #252540);
+    color: #fff; padding: 24px; border-radius: 14px; margin: 20px 0;
+  }
+  .conclusion h3      { color: #fff; margin-top: 0; }
+  .conclusion h3 .num { color: var(--accent); }
+  .takeaway {
+    display: flex; gap: 8px; margin: 8px 0;
+    padding: 10px 12px; border-radius: 8px; background: var(--mute); font-size: 9.5pt;
+  }
+  .takeaway .icon { font-weight: 700; color: var(--accent); min-width: 18px; }
+
+  /* === Timeline strip (3-5 generation stops) ============================= */
+  .timeline { display: flex; gap: 0; margin: 16px 0;
+              background: var(--mute); border-radius: 12px; padding: 14px; }
+  .gen { flex: 1; text-align: center; padding: 10px 6px; position: relative; }
+  .gen + .gen::before {
+    content: "→"; position: absolute; left: -6px; top: 14px;
+    color: var(--accent); font-size: 12pt;
+  }
+  .gen .tag { display: inline-block; padding: 3px 10px; border-radius: 12px;
+              color: #fff; font-size: 8pt; font-weight: 700; }
+  .gen.g1 .tag { background: #8e8e93; }
+  .gen.g2 .tag { background: var(--accent); }
+  .gen.g3 .tag { background: #007AFF; }
+  .gen.g4 .tag { background: #5e5ce6; }
+  .gen .year { font-size: 8.5pt; color: var(--ink-3); margin-top: 4px; }
+  .gen .key  { font-size: 9pt; font-weight: 600; color: var(--ink); margin-top: 4px; line-height: 1.4; }
+
+  /* === Footer-meta (references) ========================================== */
+  .footer-meta {
+    border-top: 1px solid var(--hairline); margin-top: 30px; padding-top: 16px;
+    font-size: 8.5pt; color: var(--ink-4);
+  }
+  .footer-meta h4 { color: var(--ink-2); font-size: 10pt; margin: 0 0 8px; }
+  .footer-meta ul { margin: 6px 0; padding-left: 18px; line-height: 1.7; }
+
+  /* === Checklist + Process Steps ================== */
+  .checklist {
+    list-style: none; padding: 0; margin: 12px 0;
+  }
+  .checklist li {
+    padding: 8px 12px; margin: 4px 0;
+    background: var(--mute); border-radius: 6px;
+    font-size: 9.5pt; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .checklist li::before {
+    content: "✓"; color: var(--accent); font-weight: 700; min-width: 16px;
+  }
+
+  .process-flow {
+    display: flex; gap: 8px; margin: 16px 0; align-items: stretch;
+  }
+  .process-step {
+    flex: 1; background: linear-gradient(135deg, #fff8e6, #fff);
+    border: 1px solid var(--accent); border-radius: 10px;
+    padding: 12px; text-align: center;
+  }
+  .process-step .step-num {
+    display: inline-block; width: 24px; height: 24px;
+    background: var(--accent); color: #fff; border-radius: 50%;
+    font-size: 10pt; font-weight: 700; line-height: 24px; margin-bottom: 8px;
+  }
+  .process-step .step-title {
+    font-size: 9pt; font-weight: 700; color: var(--ink); margin-bottom: 4px;
+  }
+  .process-step .step-desc {
+    font-size: 8pt; color: var(--ink-3); line-height: 1.4;
+  }
+  .process-arrow {
+    display: flex; align-items: center; color: var(--accent); font-size: 14pt;
+  }
+
+  /* === Screen-emulation: open in browser → looks like the A4 PDF =========== */
+  @media screen {
+    html { background: #d0d0d0; }
+    body { margin: 0; padding: 20px 0; }
+    body > section {
+      width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+      background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      box-sizing: border-box; overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE                                                   -->
+<!-- ============================================================ -->
+<section class="cover">
+  <span class="cover-tag">DIGITAL PRODUCT SERIES · VOL.1</span>
+  <h1>The One-Person Digital Marketing Agency Playbook</h1>
+  <p class="subtitle">Processes for setting up, client-getting, and fulfilling marketing deliverables without scaling headcount.</p>
+
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat"><div class="num">47</div><div class="lbl">PROCESSES</div></div>
+      <div class="meta-stat"><div class="num">12</div><div class="lbl">TEMPLATES</div></div>
+      <div class="meta-stat"><div class="num">3</div><div class="lbl">PHASES</div></div>
+    </div>
+    <div class="cover-info">
+      <div>COMPLETE PLAYBOOK</div>
+      <div>v1.0 · 2026 Edition</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PROLOGUE / INTRO                                             -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <span class="section-num">PROLOGUE · INTRODUCTION</span>
+  <h2 class="section">Build Your Solo Marketing Empire</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">This playbook is your complete operating system for running a profitable one-person digital marketing agency. From legal setup to client acquisition, service delivery to scaling without hiring—every process you need is documented here.</p>
+
+  <!-- 4-up KPI grid -->
+  <div class="kpis">
+    <div class="kpi blue">
+      <div class="label">SETUP TIME</div>
+      <div class="value">2-4</div>
+      <div class="desc">Weeks to launch</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">STARTUP COST</div>
+      <div class="value">$500</div>
+      <div class="desc">Maximum investment</div>
+    </div>
+    <div class="kpi purple">
+      <div class="label">CLIENT VALUE</div>
+      <div class="value">$2K+</div>
+      <div class="desc">Monthly retainer potential</div>
+    </div>
+    <div class="kpi orange">
+      <div class="label">PROFITS</div>
+      <div class="value">85%</div>
+      <div class="desc">Margin achievable</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 01 — SETUP & LEGAL STRUCTURE                            -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <span class="section-num">PART 01 · FOUNDATION</span>
+  <h2 class="section">Business Setup & Legal Structure</h2>
+  <div class="section-line"></div>
+
+  <h3><span class="num">1.1</span>Your Business Architecture</h3>
+
+  <!-- Timeline strip (4 phases) -->
+  <div class="timeline">
+    <div class="gen g1"><div class="tag">PHASE 1</div><div class="year">Weeks 1-2</div><div class="key">Legal Setup</div></div>
+    <div class="gen g2"><div class="tag">PHASE 2</div><div class="year">Weeks 2-3</div><div class="key">Service Design</div></div>
+    <div class="gen g3"><div class="tag">PHASE 3</div><div class="year">Weeks 3-4</div><div class="key">Operations</div></div>
+    <div class="gen g4"><div class="tag">PHASE 4</div><div class="year">Week 4+</div><div class="key">Client Acquisition</div></div>
+  </div>
+
+  <!-- Chart 1 — Business Setup Timeline -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Business Setup Timeline & Milestones</div>
+    <div class="chart-sub">Week-by-week progress tracking for solo agency launch</div>
+    <div class="chart-wrap"><canvas id="chart_1_timeline"></canvas></div>
+  </div>
+
+  <h3><span class="num">1.2</span>Service Stack Options</h3>
+
+  <div class="kpis">
+    <div class="kpi blue"><div class="label">SOCIAL</div><div class="value">$800</div><div class="desc">Per month base</div></div>
+    <div class="kpi green"><div class="label">CONTENT</div><div class="value">$1.2K</div><div class="desc">Per month base</div></div>
+    <div class="kpi purple"><div class="label">PAID ADS</div><div class="value">$2K</div><div class="desc">Per month base</div></div>
+    <div class="kpi orange"><div class="label">STRATEGY</div><div class="value">$3K</div><div class="desc">Per month base</div></div>
+  </div>
+
+  <!-- Chart 2 — Service Value Comparison -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Service Pricing Tier Comparison</div>
+    <div class="chart-sub">Starting monthly retainer prices by service category</div>
+    <div class="chart-wrap"><canvas id="chart_2_services"></canvas></div>
+  </div>
+
+  <div class="insight">
+    <span class="label">⚡ KEY INSIGHT</span>
+    Stack multiple services into a comprehensive retainer to increase client value. A $2,000 social-only client can become a $5,000/month full-service account.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 01 cont. — Legal & Tax Structure                         -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <h3><span class="num">1.3</span>Entity Structure Options</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Structure</th>
+        <th>Setup Cost</th>
+        <th>Liability</th>
+        <th>Tax Flexibility</th>
+        <th>Best For</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Sole Proprietor</td><td>$0</td><td>Personal</td><td>Limited</td><td>Testing phase</td><td><span class="pill pill-warn">⚠️ Starter Only</span></td></tr>
+      <tr><td class="bold">LLC</td><td>$100-500</td><td>Protected</td><td>Good</td><td>Most solo agencies</td><td><span class="pill pill-ok">✓ Recommended</span></td></tr>
+      <tr><td class="bold">S-Corp</td><td>$300-800</td><td>Protected</td><td>Excellent</td><td>$80K+ revenue</td><td><span class="pill pill-good">★ Best for Scale</span></td></tr>
+      <tr><td class="bold">Delaware C-Corp</td><td>$500-1K</td><td>Maximum</td><td>Complex</td><td>Raising investment</td><td><span class="pill pill-best">★★ Investment-Ready</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="num">1.4</span>Essential Tools Stack</h3>
+
+  <!-- Chart 3 — Tools Cost Analysis -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Monthly Tools Investment by Tier</div>
+    <div class="chart-sub">Software costs at startup vs. growth stage</div>
+    <div class="chart-wrap"><canvas id="chart_3_tools"></canvas></div>
+  </div>
+
+  <ul class="checklist">
+    <li>Project Management: Notion, Asana, or ClickUp</li>
+    <li>Communication: Slack + Zoom for client calls</li>
+    <li>Finance: Wave (free) or QuickBooks Self-Employed</li>
+    <li>Contracts: PandaDoc, DocuSign, or EvenDice</li>
+    <li>CRM: HubSpot free tier or Airtable base</li>
+    <li>Design: Canva Pro or Adobe Creative Cloud</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 02 — CLIENT ACQUISITION                                 -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <span class="section-num">PART 02 · GROWTH</span>
+  <h2 class="section">Client Acquisition Engine</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Build a predictable client pipeline using the 5-channel acquisition system. Each channel has different costs, timelines, and conversion rates—diversify to reduce risk.</p>
+
+  <h3><span class="num">2.1</span>Channel Performance Comparison</h3>
+
+  <div class="kpis">
+    <div class="kpi blue"><div class="label">COLD OUTREACH</div><div class="value">3-5%</div><div class="desc">Conversion rate</div></div>
+    <div class="kpi green"><div class="label">WARM REFERRAL</div><div class="value">20-30%</div><div class="desc">Conversion rate</div></div>
+    <div class="kpi purple"><div class="label">CONTENT</div><div class="value">2-4%</div><div class="desc">Visitor to lead</div></div>
+    <div class="kpi orange"><div class="label">PAID ADS</div><div class="value">5-10%</div><div class="desc">Visitor to lead</div></div>
+  </div>
+
+  <!-- Chart 4 — Channel ROI Comparison -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Client Acquisition Channel ROI Analysis</div>
+    <div class="chart-sub">Cost per lead vs. conversion rate by channel (log scale)</div>
+    <div class="chart-wrap tall"><canvas id="chart_4_channels"></canvas></div>
+  </div>
+
+  <h3><span class="num">2.2</span>Cold Outreach Process</h3>
+
+  <div class="process-flow">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-title">Research</div>
+      <div class="step-desc">Find 50 prospects weekly using LinkedIn Sales Navigator</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-title">Personalize</div>
+      <div class="step-desc">Custom template with 2 specific details per prospect</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-title">Send</div>
+      <div class="step-desc">200 personalized emails per week via Instantly.ai</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-title">Follow-up</div>
+      <div class="step-desc">3-touch sequence over 14 days</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="label">⚡ KEY INSIGHT</span>
+    Warm referrals convert at 6x the rate of cold outreach. Invest in relationships first, then amplify with cold outreach at scale.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 02 cont. — Lead Qualification & Pricing                  -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <h3><span class="num">2.3</span>Lead Qualification Matrix</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Signal Type</th>
+        <th>High Fit</th>
+        <th>Medium Fit</th>
+        <th>Low Fit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Budget</td><td>$3K+/month</td><td>$1.5-3K/month</td><td>Under $1.5K</td></tr>
+      <tr><td class="bold">Timeline</td><td>Ready now</td><td>2-4 weeks</td><td>No urgency</td></tr>
+      <tr><td class="bold">Authority</td><td>Decision maker</td><td>Influencer</td><td>Gatekeeper</td></tr>
+      <tr><td class="bold">Problem Clarity</td><td>Defined need</td><td>Vague idea</td><td>No awareness</td></tr>
+      <tr><td class="bold">Verdict</td><td><span class="pill pill-best">★★ Priority</span></td><td><span class="pill pill-ok">✓ Qualify</span></td><td><span class="pill pill-warn">⚠️ Nurture</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="num">2.4</span>Pricing Models</h3>
+
+  <!-- Chart 5 — Pricing Model Revenue Comparison -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Pricing Model Revenue Potential</div>
+    <div class="chart-sub">Annual revenue comparison across pricing structures</div>
+    <div class="chart-wrap"><canvas id="chart_5_pricing"></canvas></div>
+  </div>
+
+  <div class="versus">
+    <div class="vs-card apple">
+      <span class="tag">HOURLY MODEL</span>
+      <h4>Project-Based Pricing</h4>
+      <ul>
+        <li>Best for: New clients, scope uncertainty</li>
+        <li>Range: $75-150/hour</li>
+        <li>Pros: Easy to start, low commitment</li>
+        <li>Cons: Capped earning potential</li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-card nvidia">
+      <span class="tag">RETAINER MODEL</span>
+      <h4>Monthly Retainer</h4>
+      <ul>
+        <li>Best for: Established relationships</li>
+        <li>Range: $2K-10K/month</li>
+        <li>Pros: Predictable income, growth potential</li>
+        <li>Cons: Value delivery required</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 03 — SERVICE DELIVERY                                    -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <span class="section-num">PART 03 · DELIVERY</span>
+  <h2 class="section">Service Delivery Framework</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Deliver exceptional results consistently using the 5-phase project lifecycle. Each phase has clear deliverables, checkpoints, and documentation requirements.</p>
+
+  <h3><span class="num">3.1</span>Project Lifecycle Overview</h3>
+
+  <!-- Chart 6 — Project Lifecycle Value -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Client Project Lifecycle Value Flow</div>
+    <div class="chart-sub">Typical hours and deliverables across project phases</div>
+    <div class="chart-wrap"><canvas id="chart_6_lifecycle"></canvas></div>
+  </div>
+
+  <div class="process-flow">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-title">Discovery</div>
+      <div class="step-desc">Audit, goals, KPIs defined</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-title">Strategy</div>
+      <div class="step-desc">Plan, roadmap, approval</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-title">Execute</div>
+      <div class="step-desc">Create, publish, optimize</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-title">Report</div>
+      <div class="step-desc">Metrics, insights, next steps</div>
+    </div>
+  </div>
+
+  <h3><span class="num">3.2</span>Social Media Deliverables</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Posts/Week</th>
+        <th>Stories</th>
+        <th>Reels</th>
+        <th>Content Types</th>
+        <th>Monthly</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Starter</td><td>3</td><td>5</td><td>1</td><td>Feed only</td><td>$800</td></tr>
+      <tr><td class="bold">Growth</td><td>5</td><td>10</td><td>2</td><td>Feed + Reels</td><td>$1,500</td></tr>
+      <tr><td class="bold">Scale</td><td>7</td><td>14</td><td>4</td><td>Full suite</td><td>$2,500</td></tr>
+      <tr><td class="bold">Premium</td><td>10+</td><td>21</td><td>6+</td><td>Full + UGC</td><td>$4K+</td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 03 cont. — Content & Paid Ads                           -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <h3><span class="num">3.3</span>Content Marketing Deliverables</h3>
+
+  <!-- Chart 7 — Content Performance by Type -->
+  <div class="chart-card avoid-break">
+    <div class="chart-title">Content ROI by Format Type</div>
+    <div class="chart-sub">Engagement rate vs. production time investment</div>
+    <div class="chart-wrap tall"><canvas id="chart_7_content"></canvas></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi blue"><div class="label">BLOG POSTS</div><div class="value">4-8</div><div class="desc">Hours per post</div></div>
+    <div class="kpi green"><div class="label">VIDEO</div><div class="value">8-20</div><div class="desc">Hours per video</div></div>
+    <div class="kpi purple"><div class="label">NEWSLETTER</div><div class="value">2-4</div><div class="desc">Hours per issue</div></div>
+    <div class="kpi orange"><div class="label">PODCAST</div><div class="value">3-6</div><div class="desc">Hours per episode</div></div>
+  </div>
+
+  <h3><span class="num">3.4</span>Paid Advertising Framework</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Min. Budget</th>
+        <th>Ideal Test</th>
+        <th>Conversion Rate</th>
+        <th>Best For</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Meta Ads</td><td>$1K/month</td><td>$3K/month</td><td>1-3%</td><td>B2C, E-commerce</td><td><span class="pill pill-ok">✓ Universal</span></td></tr>
+      <tr><td class="bold">Google Ads</td><td>$500/month</td><td>$2K/month</td><td>3-5%</td><td>B2B, Services</td><td><span class="pill pill-good">★ High Intent</span></td></tr>
+      <tr><td class="bold">LinkedIn Ads</td><td>$1K/month</td><td>$3K/month</td><td>2-4%</td><td>B2B, Premium</td><td><span class="pill pill-best">★★ Premium B2B</span></td></tr>
+      <tr><td class="bold">TikTok Ads</td><td>$500/month</td><td>$2K/month</td><td>1-2%</td><td>Gen Z, Viral</td><td><span class="pill pill-warn">⚠️ Niche</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- EPILOGUE — Key Takeaways & Resources                          -->
+<!-- ============================================================ -->
+<section class="content page-break">
+  <span class="section-num">EPILOGUE · ACTION PLAN</span>
+  <h2 class="section">Your 30-Day Launch Sprint</h2>
+  <div class="section-line"></div>
+
+  <div class="conclusion">
+    <h3><span class="num">01.</span>Week 1-2: Foundation</h3>
+    <p style="opacity: 0.92;">Register your LLC, set up business bank account, define your service stack, create basic contracts, set up email and calendar systems.</p>
+  </div>
+  <div class="conclusion">
+    <h3><span class="num">02.</span>Week 3-4: Pipeline</h3>
+    <p style="opacity: 0.92;">Build your service packages with pricing, create outreach templates, launch content channel, set up CRM, and start prospecting.</p>
+  </div>
+  <div class="conclusion">
+    <h3><span class="num">03.</span>Week 5+: Growth</h3>
+    <p style="opacity: 0.92;">Close first clients, deliver exceptional work, collect testimonials, refine processes, and double down on what works.</p>
+  </div>
+
+  <h3 style="margin-top: 30px;"><span class="num">📋</span>Quick-Start Checklist</h3>
+  <div class="takeaway"><span class="icon">①</span><span><strong>Legal Setup</strong>：LLC registration, EIN, business banking</span></div>
+  <div class="takeaway"><span class="icon">②</span><span><strong>Service Design</strong>：Define 3 core services with pricing</span></div>
+  <div class="takeaway"><span class="icon">③</span><span><strong>Contract Pack</strong>：MSA, SOW, rate card ready</span></div>
+  <div class="takeaway"><span class="icon">④</span><span><strong>Outreach System</strong>：Templates, CRM, sequence active</span></div>
+  <div class="takeaway"><span class="icon">⑤</span><span><strong>Delivery Ops</strong>：Project management, content calendar, reporting templates</span></div>
+
+  <div class="footer-meta">
+    <h4>Included Templates & Resources</h4>
+    <ul>
+      <li>Client Onboarding Checklist (PDF)</li>
+      <li>Service Proposal Template (Canva)</li>
+      <li>Monthly Report Template (Notion)</li>
+      <li>Contract Templates (DocuSign)</li>
+      <li>Content Calendar Template (Airtable)</li>
+      <li>Pricing Calculator (Spreadsheet)</li>
+    </ul>
+    <p style="margin-top: 16px; text-align: center; opacity: 0.8; font-weight: 600;">The One-Person Digital Marketing Agency Playbook v1.0</p>
+    <p style="margin-top: 8px; text-align: center; opacity: 0.6;">— END OF PLAYBOOK —</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CHART INITIALIZATION                                          -->
+<!-- ============================================================ -->
+<script>
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+Chart.defaults.font.size = 10;
+Chart.defaults.color = '#424245';
+Chart.defaults.animation = false;
+
+/* === Chart 1 — Business Setup Timeline (Line) ==================== */
+new Chart(document.getElementById('chart_1_timeline'), {
+  type: 'line',
+  data: {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    datasets: [
+      {
+        label: 'Cumulative Tasks',
+        data: [15, 35, 55, 75],
+        borderColor: '#e8a020',
+        backgroundColor: 'rgba(232,160,32,0.15)',
+        borderWidth: 3,
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#e8a020',
+        pointRadius: 6
+      },
+      {
+        label: 'Milestones Completed',
+        data: [1, 2, 3, 4],
+        borderColor: '#007AFF',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [5, 5],
+        tension: 0.4,
+        pointBackgroundColor: '#007AFF',
+        pointRadius: 5
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: 'Tasks / Milestones' }
+      }
+    }
+  }
+});
+
+/* === Chart 2 — Service Pricing (Horizontal Bar) ================== */
+new Chart(document.getElementById('chart_2_services'), {
+  type: 'bar',
+  data: {
+    labels: ['Social Media', 'Content Marketing', 'Paid Advertising', 'Strategy & Consulting'],
+    datasets: [{
+      label: 'Monthly Retainer ($)',
+      data: [800, 1200, 2000, 3000],
+      backgroundColor: ['#5ac8fa', '#34a853', '#e8a020', '#5e5ce6'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        title: { display: true, text: 'Monthly Retainer ($)' }
+      }
+    }
+  }
+});
+
+/* === Chart 3 — Tools Cost Analysis (Stacked Bar) ================ */
+new Chart(document.getElementById('chart_3_tools'), {
+  type: 'bar',
+  data: {
+    labels: ['Starter Tier', 'Growth Tier', 'Scale Tier'],
+    datasets: [
+      {
+        label: 'Essential Tools',
+        data: [50, 150, 250],
+        backgroundColor: '#007AFF',
+        borderRadius: 4,
+        stack: 'a'
+      },
+      {
+        label: 'Productivity Tools',
+        data: [0, 100, 200],
+        backgroundColor: '#34a853',
+        borderRadius: 4,
+        stack: 'a'
+      },
+      {
+        label: 'Advanced Tools',
+        data: [0, 0, 300],
+        backgroundColor: '#e8a020',
+        borderRadius: 4,
+        stack: 'a'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } }
+    },
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Monthly Cost ($)' } }
+    }
+  }
+});
+
+/* === Chart 4 — Channel ROI (Bubble/Scatter) ===================== */
+new Chart(document.getElementById('chart_4_channels'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      {
+        label: 'Cold Outreach',
+        data: [{ x: 200, y: 4, r: 12 }],
+        backgroundColor: 'rgba(90,200,250,0.6)',
+        borderColor: '#5ac8fa'
+      },
+      {
+        label: 'Warm Referral',
+        data: [{ x: 50, y: 25, r: 18 }],
+        backgroundColor: 'rgba(52,168,83,0.6)',
+        borderColor: '#34a853'
+      },
+      {
+        label: 'Content Marketing',
+        data: [{ x: 100, y: 3, r: 10 }],
+        backgroundColor: 'rgba(232,160,32,0.6)',
+        borderColor: '#e8a020'
+      },
+      {
+        label: 'Paid Ads',
+        data: [{ x: 1000, y: 7, r: 14 }],
+        backgroundColor: 'rgba(94,92,230,0.6)',
+        borderColor: '#5e5ce6'
+      },
+      {
+        label: 'Partnerships',
+        data: [{ x: 150, y: 15, r: 16 }],
+        backgroundColor: 'rgba(255,69,0,0.6)',
+        borderColor: '#ff4500'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } },
+      tooltip: {
+        callbacks: {
+          label: (c) => `${c.dataset.label}: CPL $${c.raw.x}, Conv ${c.raw.y}%`
+        }
+      }
+    },
+    scales: {
+      x: {
+        type: 'logarithmic',
+        title: { display: true, text: 'Cost Per Lead ($) - Log Scale' },
+        min: 10,
+        max: 2000
+      },
+      y: {
+        title: { display: true, text: 'Conversion Rate (%)' },
+        min: 0,
+        max: 35
+      }
+    }
+  }
+});
+
+/* === Chart 5 — Pricing Model Revenue (Grouped Bar) ============= */
+new Chart(document.getElementById('chart_5_pricing'), {
+  type: 'bar',
+  data: {
+    labels: ['Hourly', 'Project', 'Retainer', 'Performance'],
+    datasets: [
+      {
+        label: 'Year 1 Potential',
+        data: [48000, 72000, 96000, 120000],
+        backgroundColor: 'rgba(232,160,32,0.7)',
+        borderColor: '#e8a020',
+        borderWidth: 2,
+        borderRadius: 6
+      },
+      {
+        label: 'Year 2 Potential',
+        data: [60000, 96000, 144000, 192000],
+        backgroundColor: 'rgba(0,122,255,0.7)',
+        borderColor: '#007AFF',
+        borderWidth: 2,
+        borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'Annual Revenue ($)' } }
+    }
+  }
+});
+
+/* === Chart 6 — Project Lifecycle (Doughnut-style Bar) =========== */
+new Chart(document.getElementById('chart_6_lifecycle'), {
+  type: 'bar',
+  data: {
+    labels: ['Discovery', 'Strategy', 'Execution', 'Reporting'],
+    datasets: [
+      {
+        label: 'Hours Allocated',
+        data: [8, 12, 40, 4],
+        backgroundColor: ['#5ac8fa', '#34a853', '#e8a020', '#ff3b30'],
+        borderRadius: 6
+      },
+      {
+        label: 'Client Value Delivered',
+        data: [200, 400, 1200, 200],
+        backgroundColor: ['rgba(90,200,250,0.4)', 'rgba(52,168,83,0.4)', 'rgba(232,160,32,0.4)', 'rgba(255,59,48,0.4)'],
+        borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } }
+    },
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+
+/* === Chart 7 — Content ROI (Radar) =============================== */
+new Chart(document.getElementById('chart_7_content'), {
+  type: 'radar',
+  data: {
+    labels: ['Engagement', 'Production Speed', 'SEO Value', 'Brand Building', 'Conversion'],
+    datasets: [
+      {
+        label: 'Blog Posts',
+        data: [7, 9, 10, 6, 5],
+        backgroundColor: 'rgba(0,122,255,0.2)',
+        borderColor: '#007AFF',
+        borderWidth: 2,
+        pointBackgroundColor: '#007AFF',
+        pointRadius: 4
+      },
+      {
+        label: 'Video Content',
+        data: [10, 4, 6, 9, 7],
+        backgroundColor: 'rgba(232,160,32,0.2)',
+        borderColor: '#e8a020',
+        borderWidth: 2,
+        pointBackgroundColor: '#e8a020',
+        pointRadius: 4
+      },
+      {
+        label: 'Social Posts',
+        data: [9, 10, 4, 8, 6],
+        backgroundColor: 'rgba(52,168,83,0.2)',
+        borderColor: '#34a853',
+        borderWidth: 2,
+        pointBackgroundColor: '#34a853',
+        pointRadius: 4
+      },
+      {
+        label: 'Email Newsletter',
+        data: [6, 8, 7, 7, 10],
+        backgroundColor: 'rgba(94,92,230,0.2)',
+        borderColor: '#5e5ce6',
+        borderWidth: 2,
+        pointBackgroundColor: '#5e5ce6',
+        pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 14, padding: 14 } }
+    },
+    scales: {
+      r: {
+        min: 0,
+        max: 10,
+        ticks: { stepSize: 2, backdropColor: 'transparent' },
+        pointLabels: { font: { size: 10, weight: '600' } }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

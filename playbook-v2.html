@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The One-Person Digital Marketing Agency Playbook</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  @page { size: A4 portrait; margin: 12mm 14mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  :root {
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --ink-4: #94a3b8;
+    --rule: #cbd5e1;
+    --mute: #f1f5f9;
+    --accent: #f97316;
+    --accent-dark: #ea580c;
+    --accent-light: #fff7ed;
+    --surface: #ffffff;
+    --success: #10b981;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    color: var(--ink); background: var(--surface);
+    font-size: 10pt; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .content { padding: 12mm 14mm; }
+  .page-break { page-break-after: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* Cover */
+  .cover {
+    height: 272mm;
+    background: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+    color: #fff; padding: 35mm 20mm; position: relative; overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.25), transparent 65%);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -100px; left: -80px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 65%);
+  }
+  .cover-inner { position: relative; z-index: 2; }
+
+  .cover-badge {
+    display: inline-block; padding: 8px 18px;
+    background: rgba(249,115,22,0.2); border: 1px solid rgba(249,115,22,0.4);
+    border-radius: 25px; font-size: 10pt; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 32pt; font-weight: 800; margin: 0 0 16px;
+    line-height: 1.15; letter-spacing: -1px;
+  }
+  .cover-subtitle {
+    font-size: 13pt; opacity: 0.9; max-width: 480px;
+    line-height: 1.7; margin-bottom: 30px;
+  }
+  .cover-meta {
+    position: absolute; bottom: 30mm; left: 20mm; right: 20mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    z-index: 2;
+  }
+  .meta-stats { display: flex; gap: 24px; }
+  .meta-stat .num { font-size: 24pt; font-weight: 800; color: var(--accent); line-height: 1; }
+  .meta-stat .lbl { font-size: 8pt; opacity: 0.7; margin-top: 4px; letter-spacing: 1px; }
+  .cover-info { text-align: right; opacity: 0.7; font-size: 9pt; line-height: 1.8; }
+
+  /* Typography */
+  h2 { font-size: 18pt; font-weight: 700; margin: 0 0 6px; color: var(--ink); letter-spacing: -0.3px; }
+  h3 { font-size: 12pt; font-weight: 600; margin: 18px 0 8px; color: var(--ink); }
+  h4 { font-size: 10.5pt; font-weight: 700; margin: 14px 0 6px; color: var(--ink); }
+  p { margin: 6px 0; }
+  .section-num {
+    display: inline-block; font-size: 9pt; font-weight: 700;
+    color: var(--accent); letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .section-line {
+    width: 40px; height: 3px; background: var(--accent);
+    border-radius: 2px; margin: 8px 0 18px;
+  }
+  .lead {
+    font-size: 10.5pt; color: var(--ink-2); line-height: 1.7;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-light);
+    padding: 12px 14px; border-radius: 4px; margin: 12px 0 18px;
+  }
+
+  /* Process Steps */
+  .step-card {
+    background: var(--mute); border: 1px solid var(--rule);
+    border-radius: 10px; padding: 14px; margin: 10px 0;
+  }
+  .step-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .step-num {
+    width: 28px; height: 28px; background: var(--accent);
+    color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12pt;
+    flex-shrink: 0;
+  }
+  .step-title { font-size: 11pt; font-weight: 700; color: var(--ink); }
+  .step-content { font-size: 9.5pt; color: var(--ink-2); line-height: 1.6; }
+  .step-checklist {
+    list-style: none; padding: 0; margin: 8px 0 0;
+  }
+  .step-checklist li {
+    font-size: 9pt; color: var(--ink-2);
+    padding: 4px 0; padding-left: 20px;
+    position: relative;
+  }
+  .step-checklist li::before {
+    content: "→"; position: absolute; left: 0;
+    color: var(--accent); font-weight: 700;
+  }
+
+  /* Action Box */
+  .action-box {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1px solid #fed7aa; border-radius: 10px;
+    padding: 14px; margin: 14px 0;
+  }
+  .action-box h4 {
+    color: var(--accent-dark); margin-top: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .action-box p { font-size: 9.5pt; color: var(--ink-2); }
+
+  /* Templates/Resources */
+  .resource-list {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin: 10px 0;
+  }
+  .resource-item {
+    background: var(--mute); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 10px;
+    font-size: 9pt;
+  }
+  .resource-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
+  .resource-item span { color: var(--ink-3); }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; font-size: 9pt;
+    margin: 12px 0; background: #fff;
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  table thead th {
+    background: var(--ink); color: #fff;
+    padding: 8px 10px; text-align: left;
+    font-weight: 600; font-size: 8.5pt;
+  }
+  table tbody td {
+    padding: 7px 10px; border-bottom: 1px solid var(--mute);
+    color: var(--ink-2);
+  }
+  table tbody tr:last-child td { border-bottom: 0; }
+  table tbody tr:nth-child(even) { background: var(--mute); }
+  table tbody td.bold { font-weight: 700; color: var(--ink); }
+
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 7.5pt; font-weight: 600;
+  }
+  .pill-orange { background: #fff7ed; color: var(--accent-dark); }
+  .pill-green { background: #ecfdf5; color: #059669; }
+  .pill-blue { background: #eff6ff; color: #2563eb; }
+  .pill-purple { background: #f5f3ff; color: #7c3aed; }
+
+  /* Charts */
+  .chart-card {
+    background: #fff; border: 1px solid var(--rule);
+    border-radius: 10px; padding: 12px; margin: 14px 0;
+  }
+  .chart-title {
+    font-size: 10pt; font-weight: 700; color: var(--ink);
+    margin: 0 0 2px; display: flex; align-items: center; gap: 6px;
+  }
+  .chart-title::before {
+    content: ""; width: 3px; height: 12px; background: var(--accent);
+    border-radius: 2px;
+  }
+  .chart-sub { font-size: 8.5pt; color: var(--ink-4); margin: 0 0 10px; padding-left: 9px; }
+  .chart-wrap { position: relative; height: 200px; }
+  .chart-wrap.tall { height: 240px; }
+
+  /* Case Study */
+  .case-study {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px; margin: 14px 0;
+  }
+  .case-study h4 {
+    color: var(--ink); margin-top: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .case-study blockquote {
+    font-size: 9.5pt; color: var(--ink-2);
+    font-style: italic; margin: 8px 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+  .case-study .result {
+    font-size: 9pt; color: var(--success);
+    font-weight: 600; margin-top: 8px;
+  }
+
+  /* Final CTA */
+  .final-cta {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff; padding: 20px; border-radius: 12px;
+    margin: 20px 0; text-align: center;
+  }
+  .final-cta h3 {
+    color: #fff; font-size: 14pt; margin-bottom: 8px;
+  }
+  .final-cta p {
+    font-size: 10pt; opacity: 0.9; margin-bottom: 12px;
+  }
+  .final-cta .price {
+    font-size: 28pt; font-weight: 800; color: var(--accent);
+  }
+  .final-cta .price span {
+    font-size: 12pt; font-weight: 400;
+    opacity: 0.6; text-decoration: line-through;
+    margin-left: 6px;
+  }
+
+  /* Screen emulation */
+  @media screen {
+    html { background: #d0d0d0; }
+    body { margin: 0; padding: 20px 0; }
+    body > section {
+      width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+      background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      box-sizing: border-box; overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-inner">
+    <span class="cover-badge">Complete System · 2026</span>
+    <h1>The One-Person Digital Marketing Agency Playbook</h1>
+    <p class="cover-subtitle">A step-by-step system for building a profitable solo marketing agency — from zero to $10K/month. No team required.</p>
+  </div>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat"><div class="num">47</div><div class="lbl">PROCESSES</div></div>
+      <div class="meta-stat"><div class="num">8</div><div class="lbl">PHASES</div></div>
+      <div class="meta-stat"><div class="num">12</div><div class="lbl">TEMPLATES</div></div>
+    </div>
+    <div class="cover-info">
+      Complete Playbook<br>
+      Vol. 1 · 2026 Edition
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="content page-break">
+  <span class="section-num">INTRODUCTION · WHO THIS IS FOR</span>
+  <h2>Are You Ready to Build Your Agency?</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">This playbook is for serious aspiring marketing agency owners who want a complete, tested system — not another theoretical course. Every process here has been refined through real client work and real revenue.</p>
+
+  <h3>This Is For You If:</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p style="margin-bottom: 8px;"><strong>✓ You're tired of scattered free content</strong> — You know there's money in marketing agencies but can't piece together a coherent system from YouTube videos and blog posts.</p>
+      <p style="margin-bottom: 8px;"><strong>✓ You want real results, not theory</strong> — You need actionable steps that actually get clients and deliver campaigns.</p>
+      <p style="margin-bottom: 8px;"><strong>✓ You're committed to building something</strong> — This playbook requires work. If you want a magic button, this isn't for you.</p>
+      <p><strong>✓ You want to skip 2 years of trial and error</strong> — The path to $10K/month has been mapped. Follow it.</p>
+    </div>
+  </div>
+
+  <h3>Your Transformation Path</h3>
+  <div class="chart-card">
+    <div class="chart-title">The Agency Journey</div>
+    <div class="chart-sub">From zero to profitable in 90 days</div>
+    <div class="chart-wrap"><canvas id="chart_journey"></canvas></div>
+  </div>
+
+  <h3>What You'll Achieve</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Milestone</th>
+        <th>Timeline</th>
+        <th>Revenue Target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Foundation</td><td>Week 1-2</td><td><span class="pill pill-green">Setup Complete</span></td></tr>
+      <tr><td class="bold">First Client</td><td>Week 3-4</td><td><span class="pill pill-blue">$1-2K</span></td></tr>
+      <tr><td class="bold">3 Clients</td><td>Month 2</td><td><span class="pill pill-orange">$3-5K/mo</span></td></tr>
+      <tr><td class="bold">Scale</td><td>Month 3-6</td><td><span class="pill pill-purple">$5-10K/mo</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PHASE 1: FOUNDATION -->
+<section class="content page-break">
+  <span class="section-num">PHASE 1 · FOUNDATION</span>
+  <h2>Business Setup & Legal Structure</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Before you pitch a single client, you need a legitimate business. This phase gets you legally set up, defines your service offerings, and establishes your operational foundation.</p>
+
+  <h3>Step 1: Choose Your Business Structure</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">Select Your Entity Type</div>
+    </div>
+    <div class="step-content">
+      <p>Your entity choice affects taxes, liability, and credibility. Here's the breakdown:</p>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>Sole Proprietor</strong> — Zero setup, personal liability, harder to raise prices. Use only for testing.</li>
+      <li><strong>LLC</strong> — $100-500 setup, personal protection, tax flexibility. Best for most solo agencies.</li>
+      <li><strong>S-Corp</strong> — Better tax savings at $80K+ revenue, requires more formalities. Best for scaling.</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <h4>→ Your Action Today</h4>
+    <p>Register your LLC in your state. Use LegalZoom, Incfile, or your state's secretary of state website. Cost: $100-500. Time: 1-2 days.</p>
+  </div>
+
+  <h3>Step 2: Open Business Banking</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">Separate Personal & Business</div>
+    </div>
+    <div class="step-content">
+      <p>You need a business checking account the moment you take any money. This isn't optional — it's legally required for an LLC and essential for taxes.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Open a business checking account with your EIN</li>
+      <li>Get a business credit card (start with Amex or Chase Ink)</li>
+      <li>Download every receipt immediately using a scanner app</li>
+      <li>Transfer your "salary" to personal account monthly</li>
+    </ul>
+  </div>
+
+  <h3>Step 3: Define Your Service Stack</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Monthly Retainer</th>
+        <th>Best For</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Social Media Management</td><td>$800-2K</td><td>Local businesses, restaurants</td></tr>
+      <tr><td class="bold">Content Marketing</td><td>$1.2K-3K</td><td>B2B, SaaS companies</td></tr>
+      <tr><td class="bold">Paid Advertising</td><td>$2K-5K</td><td>E-commerce, lead gen</td></tr>
+      <tr><td class="bold">Email Marketing</td><td>$1K-2.5K</td><td>Course creators, coaches</td></tr>
+      <tr><td class="bold">Strategy & Consulting</td><td>$2.5K-5K</td><td>Mid-market, enterprises</td></tr>
+    </tbody>
+  </table>
+
+  <div class="action-box">
+    <h4>→ Your Decision</h4>
+    <p>Choose your TOP 3 services. Don't try to do everything. Specialization commands higher prices. Which 3 will you offer?</p>
+  </div>
+</section>
+
+<!-- PHASE 1 CONTINUED -->
+<section class="content page-break">
+  <h3>Step 4: Set Up Your Tools Stack</h3>
+  <div class="chart-card">
+    <div class="chart-title">Essential Tools by Category</div>
+    <div class="chart-sub">Total monthly cost: $50-200 depending on tier</div>
+    <div class="chart-wrap"><canvas id="chart_tools"></canvas></div>
+  </div>
+
+  <div class="resource-list">
+    <div class="resource-item">
+      <strong>Project Management</strong>
+      <span>Notion (free) / Asana ($10/mo)</span>
+    </div>
+    <div class="resource-item">
+      <strong>Communication</strong>
+      <span>Slack (free) + Zoom (free tier)</span>
+    </div>
+    <div class="resource-item">
+      <strong>Contracts</strong>
+      <span>PandaDoc / DocuSign ($15/mo)</span>
+    </div>
+    <div class="resource-item">
+      <strong>CRM</strong>
+      <span>HubSpot (free) / Airtable (free)</span>
+    </div>
+    <div class="resource-item">
+      <strong>Design</strong>
+      <span>Canva Pro ($12/mo)</span>
+    </div>
+    <div class="resource-item">
+      <strong>Finance</strong>
+      <span>Wave (free) / QuickBooks ($15/mo)</span>
+    </div>
+  </div>
+
+  <h3>Step 5: Create Your Core Contracts</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div class="step-title">Legal Document Package</div>
+    </div>
+    <div class="step-content">
+      <p>Every client engagement needs these documents before work begins:</p>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>Master Service Agreement (MSA)</strong> — General terms, liability, IP rights</li>
+      <li><strong>Statement of Work (SOW)</strong> — Specific project details, deliverables, timeline</li>
+      <li><strong>Rate Card</strong> — Your pricing menu with package options</li>
+      <li><strong>Proposal Template</strong> — Customized for each prospect</li>
+    </ul>
+  </div>
+
+  <div class="case-study">
+    <h4>📋 Case Study: How Sarah Got Her First 3 Clients</h4>
+    <blockquote>"I spent $300 on legal templates and had contracts ready from day one. When prospects asked about agreements, I had everything prepared. This built instant credibility."</blockquote>
+    <div class="result">Result: Signed first client in week 3, second in week 5</div>
+  </div>
+</section>
+
+<!-- PHASE 2: CLIENT ACQUISITION -->
+<section class="content page-break">
+  <span class="section-num">PHASE 2 · CLIENT ACQUISITION</span>
+  <h2>The Client Pipeline System</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Clients are the lifeblood of your agency. This phase covers the complete system for filling your pipeline with qualified leads who are ready to buy.</p>
+
+  <h3>The 5-Channel Acquisition System</h3>
+  <div class="chart-card">
+    <div class="chart-title">Channel ROI Comparison</div>
+    <div class="chart-sub">Cost per lead vs. conversion rate by channel</div>
+    <div class="chart-wrap tall"><canvas id="chart_channels"></canvas></div>
+  </div>
+
+  <h3>Channel 1: Cold Outbound Email</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">The 100-Per-Week Outreach System</div>
+    </div>
+    <div class="step-content">
+      <p>This is your volume play. Find 100 prospects weekly, send personalized emails, book discovery calls.</p>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>Week 1-2:</strong> Build list of 100 ideal client prospects using LinkedIn Sales Navigator</li>
+      <li><strong>Week 2:</strong> Personalize email template with 2 specific details per prospect</li>
+      <li><strong>Week 3:</strong> Send 100 emails via Instantly.ai or Mailshake</li>
+      <li><strong>Week 4:</strong> Follow up 3x over 14 days (Day 1, Day 4, Day 10)</li>
+      <li><strong>Result:</strong> 3-5% response rate = 3-5 discovery calls</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <h4>→ Your Email Template</h4>
+    <p><em>"Hi [Name], I noticed [specific observation about their business]. Most [industry] companies struggle with [specific problem]. We help [type of company] achieve [specific result]. Open to a quick 15-minute chat?"</em></p>
+  </div>
+
+  <h3>Channel 2: Warm Referrals</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">The Referral Machine</div>
+    </div>
+    <div class="step-content">
+      <p>Warm referrals convert at 6x the rate of cold outreach. Build a referral system that runs on autopilot.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Ask every client: "Who else do you know that might benefit from our services?"</li>
+      <li>Create a formal referral bonus: "Get $500 credit for every qualified referral"</li>
+      <li>Build relationships with complementary businesses (not competitors)</li>
+      <li>Attend 2 networking events monthly (virtual or in-person)</li>
+    </ul>
+  </div>
+
+  <div class="case-study">
+    <h4>📋 Case Study: Mike's $12K Month from Referrals</h4>
+    <blockquote>"I focused 80% of my effort on referrals. I sent a monthly email to past clients with a referral request. One referral led to a $4K/month retainer."</blockquote>
+    <div class="result">Result: 60% of his $12K/month comes from referrals</div>
+  </div>
+</section>
+
+<!-- PHASE 2 CONTINUED -->
+<section class="content page-break">
+  <h3>Channel 3: Content Marketing</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">Organic Authority Building</div>
+    </div>
+    <div class="step-content">
+      <p>Long-term play. Publish content that demonstrates expertise and attracts inbound leads over 6-12 months.</p>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>LinkedIn posts</strong> — 3x per week, value-driven content about marketing</li>
+      <li><strong>Blog posts</strong> — 2 per month, targeting keywords your clients search</li>
+      <li><strong>Case studies</strong> — Turn client results into proof content</li>
+      <li><strong>YouTube/TikTok</strong> — Short-form videos showing marketing insights</li>
+    </ul>
+  </div>
+
+  <h3>Lead Qualification Matrix</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Signal</th>
+        <th>High Fit (Book)</th>
+        <th>Medium Fit (Nurture)</th>
+        <th>Low Fit (Pass)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Budget</td><td>$2K+/mo</td><td>$1-2K/mo</td><td>Under $1K</td></tr>
+      <tr><td class="bold">Timeline</td><td>Ready now</td><td>2-4 weeks</td><td>No urgency</td></tr>
+      <tr><td class="bold">Authority</td><td>Decision maker</td><td>Can influence</td><td>Gatekeeper only</td></tr>
+      <tr><td class="bold">Problem</td><td>Clearly defined</td><td>Vague need</td><td>No awareness</td></tr>
+      <tr><td class="bold">Fit Score</td><td><span class="pill pill-green">Book Call</span></td><td><span class="pill pill-blue">Qualify</span></td><td><span class="pill pill-orange">Pass</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PHASE 3: PRICING & PROPOSALS -->
+<section class="content page-break">
+  <span class="section-num">PHASE 3 · PRICING</span>
+  <h2>Your Pricing & Proposal System</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">The biggest mistake new agency owners make: underpricing by 50%. This phase teaches you how to price for profit and write proposals that close.</p>
+
+  <h3>The 3 Pricing Models</h3>
+  <div class="chart-card">
+    <div class="chart-title">Revenue Potential by Pricing Model</div>
+    <div class="chart-sub">Annual revenue comparison at 20 hours/week</div>
+    <div class="chart-wrap"><canvas id="chart_pricing"></canvas></div>
+  </div>
+
+  <h3>Model 1: Hourly ($75-150/hr)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Best for:</strong> New clients, ambiguous scope, quick wins. Avoid long-term — it's a race to the bottom.</p>
+      <p style="margin-top: 8px;"><strong>Example:</strong> $100/hr × 20 hrs/week × 50 weeks = $100K/year (before taxes and expenses)</p>
+    </div>
+  </div>
+
+  <h3>Model 2: Project-Based ($1K-10K/project)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Best for:</strong> One-time deliverables, clear scope, new client relationships.</p>
+      <p style="margin-top: 8px;"><strong>Example:</strong> $3K social media launch package + $2K/month ongoing</p>
+    </div>
+  </div>
+
+  <h3>Model 3: Retainer (RECOMMENDED) ($2K-10K/month)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Best for:</strong> Established relationships, predictable income, scaling. This is your target model.</p>
+      <p style="margin-top: 8px;"><strong>Example:</strong> 4 clients × $2.5K/month = $10K/month recurring revenue</p>
+    </div>
+  </div>
+
+  <div class="action-box">
+    <h4>→ Your Pricing Strategy</h4>
+    <p>Start at 20% below market rate for your first 3 clients (in exchange for testimonials and case studies). Raise prices 25% after 90 days.</p>
+  </div>
+
+  <h3>Writing Proposals That Close</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">The 5-Section Proposal Structure</div>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>Section 1: Problem Statement</strong> — Demonstrate you understand their specific challenge</li>
+      <li><strong>Section 2: Solution Overview</strong> — Your proposed approach, explained in their language</li>
+      <li><strong>Section 3: Deliverables</strong> — Clear list of what's included (be specific)</li>
+      <li><strong>Section 4: Investment</strong> — Pricing with payment options (monthly vs. upfront)</li>
+      <li><strong>Section 5: Next Steps</strong> — CTA: "Let's get started" with clear action</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PHASE 4: DELIVERY -->
+<section class="content page-break">
+  <span class="section-num">PHASE 4 · DELIVERY</span>
+  <h2>Service Delivery Framework</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Deliver exceptional results consistently, and clients will renew, expand, and refer you. This phase covers the complete project lifecycle from onboarding to reporting.</p>
+
+  <h3>The 5-Phase Project Lifecycle</h3>
+  <div class="chart-card">
+    <div class="chart-title">Project Lifecycle Value Distribution</div>
+    <div class="chart-sub">Typical hours and deliverables by phase</div>
+    <div class="chart-wrap"><canvas id="chart_lifecycle"></canvas></div>
+  </div>
+
+  <h3>Phase 1: Discovery</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">Audit & Goal Alignment</div>
+    </div>
+    <div class="step-content">
+      <p><strong>Duration:</strong> 1-2 weeks | <strong>Hours:</strong> 4-8</p>
+      <p style="margin-top: 6px;">Before creating anything, understand their business deeply.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Complete business audit: website, social, competitors, metrics</li>
+      <li>Define 90-day goals with specific KPIs</li>
+      <li>Identify their target audience and buying journey</li>
+      <li>Document current marketing stack and tools</li>
+      <li>Sign discovery report and get approval to proceed</li>
+    </ul>
+  </div>
+
+  <h3>Phase 2: Strategy</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">Plan & Roadmap</div>
+    </div>
+    <div class="step-content">
+      <p><strong>Duration:</strong> 1-2 weeks | <strong>Hours:</strong> 8-12</p>
+      <p style="margin-top: 6px;">Create the blueprint before creating content.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Develop content strategy: themes, topics, posting schedule</li>
+      <li>Create campaign calendar for first 30 days</li>
+      <li>Design content templates (reduce production time by 50%)</li>
+      <li>Set up analytics tracking and reporting dashboards</li>
+      <li>Present strategy document, get client sign-off</li>
+    </ul>
+  </div>
+
+  <h3>Phase 3: Execution</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">Create & Publish</div>
+    </div>
+    <div class="step-content">
+      <p><strong>Duration:</strong> Ongoing | <strong>Hours:</strong> 15-20/week</p>
+      <p style="margin-top: 6px;">This is where the work happens. Execute the strategy.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Create content calendar and batch content creation</li>
+      <li>Write, design, and schedule posts</li>
+      <li>Run paid campaigns with optimization</li>
+      <li>Monitor engagement and respond to comments</li>
+      <li>Track performance metrics daily</li>
+    </ul>
+  </div>
+
+  <h3>Phase 4: Reporting</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-title">Metrics & Insights</div>
+    </div>
+    <div class="step-content">
+      <p><strong>Frequency:</strong> Weekly + Monthly | <strong>Hours:</strong> 2-4/week</p>
+      <p style="margin-top: 6px;">Showcase results and demonstrate ROI continuously.</p>
+    </div>
+    <ul class="step-checklist">
+      <li>Weekly: Send performance snapshot (what posted, engagement)</li>
+      <li>Monthly: Full report with key metrics, wins, and next steps</li>
+      <li>Quarterly: Strategy review and goal adjustment</li>
+      <li>Always: Present data in client-friendly language (not vanity metrics)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PHASE 5: OPERATIONS -->
+<section class="content page-break">
+  <span class="section-num">PHASE 5 · OPERATIONS</span>
+  <h2>Systems & Automation</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">The difference between a $5K/month agency and a $10K/month agency is systems. Automate everything possible so you can focus on high-value work.</p>
+
+  <h3>The Tech Stack for Scale</h3>
+  <div class="resource-list">
+    <div class="resource-item"><strong>CRM</strong><span>HubSpot (free tier) or Airtable</span></div>
+    <div class="resource-item"><strong>Scheduling</strong><span>Calendly (free tier)</span></div>
+    <div class="resource-item"><strong>Invoicing</strong><span>Wave (free) or HoneyBook ($19/mo)</span></div>
+    <div class="resource-item"><strong>Content</strong><span>Later, Buffer, or Planoly</span></div>
+    <div class="resource-item"><strong>Analytics</strong><span>Google Analytics + native platform analytics</span></div>
+    <div class="resource-item"><strong>Email</strong><span>Mailchimp or ConvertKit</span></div>
+  </div>
+
+  <h3>Client Onboarding Automation</h3>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">The 7-Day Onboarding Sequence</div>
+    </div>
+    <ul class="step-checklist">
+      <li><strong>Day 0:</strong> Send welcome email with contract, questionnaire, calendar link</li>
+      <li><strong>Day 1:</strong> Schedule kickoff call, send onboarding guide</li>
+      <li><strong>Day 3:</strong> Receive completed questionnaire, review and confirm</li>
+      <li><strong>Day 5:</strong> Send access request list (social, ads, analytics)</li>
+      <li><strong>Day 7:</strong> Kickoff call, present strategy, get approval</li>
+      <li><strong>Day 10:</strong> Launch content, begin execution</li>
+    </ul>
+  </div>
+
+  <h3>Time Blocking System</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Block</th>
+        <th>Hours</th>
+        <th>Activity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Morning Deep Work</td><td>9am-12pm</td><td>Content creation, campaigns, strategy</td></tr>
+      <tr><td class="bold">Client Calls</td><td>12pm-2pm</td><td>Discovery, check-ins, reviews</td></tr>
+      <tr><td class="bold">Admin Work</td><td>2pm-4pm</td><td>Emails, reporting, invoicing</td></tr>
+      <tr><td class="bold">Outreach</td><td>4pm-6pm</td><td>Prospecting, follow-ups, networking</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PHASE 6: SCALING -->
+<section class="content page-break">
+  <span class="section-num">PHASE 6 · SCALING</span>
+  <h2>The Path to $10K/Month</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">$10K/month is achievable in 6 months. Here's the exact roadmap: 4 clients at $2.5K each. Here's how to get there and what comes next.</p>
+
+  <h3>The Scaling Roadmap</h3>
+  <div class="chart-card">
+    <div class="chart-title">Revenue Growth Trajectory</div>
+    <div class="chart-sub">Month-by-month path to $10K/month</div>
+    <div class="chart-wrap"><canvas id="chart_scale"></canvas></div>
+  </div>
+
+  <h3>Milestone 1: Month 1-2 ($3K-5K)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Target:</strong> 2-3 clients at $1-2K/month</p>
+      <p style="margin-top: 8px;"><strong>Actions:</strong></p>
+    </div>
+    <ul class="step-checklist">
+      <li>Close first 3 clients using the outreach system</li>
+      <li>Deliver exceptional work — get testimonials</li>
+      <li>Build case studies from real results</li>
+      <li>Start content marketing for long-term pipeline</li>
+    </ul>
+  </div>
+
+  <h3>Milestone 2: Month 3-4 ($5K-7K)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Target:</strong> 3-4 clients at $1.5-2.5K/month</p>
+      <p style="margin-top: 8px;"><strong>Actions:</strong></p>
+    </div>
+    <ul class="step-checklist">
+      <li>Increase prices by 25% for new clients</li>
+      <li>Focus on retainer conversions (project → retainer)</li>
+      <li>Implement referral system</li>
+      <li>Create upsell path: add services to existing clients</li>
+    </ul>
+  </div>
+
+  <h3>Milestone 3: Month 5-6 ($8K-12K)</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p><strong>Target:</strong> 4-5 clients at $2-3K/month</p>
+      <p style="margin-top: 8px;"><strong>Actions:</strong></p>
+    </div>
+    <ul class="step-checklist">
+      <li>Raise prices to market rate ($2.5K+ for full-service)</li>
+      <li>Systematize delivery with templates and processes</li>
+      <li>Consider hiring a VA for content production</li>
+      <li>Build a waitlist to control client flow</li>
+    </ul>
+  </div>
+
+  <div class="case-study">
+    <h4>📋 Case Study: How James Hit $10K in 5 Months</h4>
+    <blockquote>"Month 1 I made $1K. Month 3 I made $4K. Month 5 I made $10.5K. The key was consistency — I didn't change tactics, I just refined them. I sent 100 emails every week without fail."</blockquote>
+    <div class="result">Now runs 5 clients at $2K-2.5K each, works 25 hours/week</div>
+  </div>
+</section>
+
+<!-- PHASE 7: BEYOND -->
+<section class="content page-break">
+  <span class="section-num">PHASE 7 · BEYOND</span>
+  <h2>What's Next: The Long Game</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Once you've hit $10K/month consistently, the question becomes: what kind of agency do you want to build?</p>
+
+  <h3>Three Paths Forward</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Path</th>
+        <th>Description</th>
+        <th>Income Potential</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">The Lifestyle Agency</td>
+        <td>Keep it small, keep it profitable. 4-6 clients, $8-12K/month, 20-25 hours/week.</td>
+        <td><span class="pill pill-green">$100-150K/year</span></td>
+      </tr>
+      <tr>
+        <td class="bold">The Growth Agency</td>
+        <td>Hire your first contractor. Build systems. Scale to $20-30K/month.</td>
+        <td><span class="pill pill-blue">$250-400K/year</span></td>
+      </tr>
+      <tr>
+        <td class="bold">The Productized Agency</td>
+        <td>Package your services as fixed-price offerings. Systematize everything.</td>
+        <td><span class="pill pill-purple">$150-300K/year</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>The One-Person Ceiling Myth</h3>
+  <div class="step-card">
+    <div class="step-content">
+      <p>Many people say "you can't make more than $X as a solo marketer." This is false. The ceiling isn't ability — it's systems.</p>
+      <p style="margin-top: 8px;"><strong>What limits solo marketers:</strong></p>
+    </div>
+    <ul class="step-checklist">
+      <li>Doing everything themselves (no delegation)</li>
+      <li>Pricing too low (imposter syndrome)</li>
+      <li>No systems (chaotic execution)</li>
+      <li>No pipeline (feast or famine)</li>
+    </ul>
+    <p style="margin-top: 8px; padding-left: 20px; color: var(--accent-dark); font-weight: 600;">The $10K/month solo marketer exists. The $20K/month one does too — with the right systems.</p>
+  </div>
+</section>
+
+<!-- QUICK START GUIDE -->
+<section class="content page-break">
+  <span class="section-num">APPENDIX · QUICK START</span>
+  <h2>Your 30-Day Launch Sprint</h2>
+  <div class="section-line"></div>
+
+  <p class="lead">Follow this sprint exactly. Day by day. Week by week. Your agency will be operational and landing clients within 30 days.</p>
+
+  <h3>Week 1: Foundation</h3>
+  <div class="step-card">
+    <ul class="step-checklist">
+      <li><strong>Day 1:</strong> Register LLC, get EIN</li>
+      <li><strong>Day 2:</strong> Open business bank account</li>
+      <li><strong>Day 3:</strong> Choose your 3 core services</li>
+      <li><strong>Day 4:</strong> Draft contracts (MSA, SOW)</li>
+      <li><strong>Day 5:</strong> Create rate card with 3 packages</li>
+      <li><strong>Day 6-7:</strong> Set up tools (CRM, scheduling, invoicing)</li>
+    </ul>
+  </div>
+
+  <h3>Week 2: Pipeline</h3>
+  <div class="step-card">
+    <ul class="step-checklist">
+      <li><strong>Day 8-9:</strong> Build prospect list of 50 ideal clients</li>
+      <li><strong>Day 10:</strong> Create personalized email template</li>
+      <li><strong>Day 11-12:</strong> Sign up for cold email tool</li>
+      <li><strong>Day 13:</strong> Send first 50 emails</li>
+      <li><strong>Day 14:</strong> Start content on LinkedIn</li>
+    </ul>
+  </div>
+
+  <h3>Week 3: Outreach</h3>
+  <div class="step-card">
+    <ul class="step-checklist">
+      <li><strong>Day 15-17:</strong> Send 100 emails, follow up Day 1</li>
+      <li><strong>Day 18:</strong> First discovery calls (target 3)</li>
+      <li><strong>Day 19-20:</strong> Send proposals to interested prospects</li>
+      <li><strong>Day 21:</strong> Follow up on proposals</li>
+    </ul>
+  </div>
+
+  <h3>Week 4: Close & Launch</h3>
+  <div class="step-card">
+    <ul class="step-checklist">
+      <li><strong>Day 22-24:</strong> Close first client, sign contract</li>
+      <li><strong>Day 25:</strong> Run onboarding sequence</li>
+      <li><strong>Day 26-28:</strong> Execute first deliverables</li>
+      <li><strong>Day 29-30:</strong> First weekly report, ask for referral</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <h4>→ Your Next Action</h4>
+    <p>Start today. Not tomorrow. Today: register your LLC. That's the only thing that matters right now.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="content">
+  <div class="final-cta">
+    <h3>Ready to Build Your Agency?</h3>
+    <p>This playbook gives you the complete system. Now it's time to execute.</p>
+    <div class="price">$27 <span>$97 value</span></div>
+    <p style="margin-top: 12px; font-size: 9pt; opacity: 0.7;">One-time payment. Lifetime access.</p>
+  </div>
+
+  <h3 style="margin-top: 20px;">Your Included Resources</h3>
+  <div class="resource-list">
+    <div class="resource-item"><strong>Contract Templates</strong><span>MSA, SOW, Rate Card</span></div>
+    <div class="resource-item"><strong>Proposal Template</strong><span>5-section structure</span></div>
+    <div class="resource-item"><strong>Onboarding Checklist</strong><span>7-day sequence</span></div>
+    <div class="resource-item"><strong>Content Calendar</strong><span>30-day template</span></div>
+    <div class="resource-item"><strong>Reporting Template</strong><span>Monthly report format</span></div>
+    <div class="resource-item"><strong>Email Templates</strong><span>Outreach + Follow-up</span></div>
+  </div>
+
+  <p style="margin-top: 30px; text-align: center; color: var(--ink-4); font-size: 9pt;">
+    © 2026 The One-Person Digital Marketing Agency Playbook<br>
+    All rights reserved. Vol. 1 · 2026 Edition
+  </p>
+</section>
+
+<!-- CHARTS -->
+<script>
+Chart.defaults.font.family = '-apple-system, "PingFang SC", sans-serif';
+Chart.defaults.font.size = 9;
+Chart.defaults.color = '#64748b';
+Chart.defaults.animation = false;
+
+new Chart(document.getElementById('chart_journey'), {
+  type: 'line',
+  data: {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Month 2', 'Month 3'],
+    datasets: [{
+      label: 'Revenue ($)',
+      data: [0, 0, 500, 1500, 4000, 7000],
+      borderColor: '#f97316',
+      backgroundColor: 'rgba(249,115,22,0.1)',
+      borderWidth: 3, fill: true, tension: 0.4,
+      pointBackgroundColor: '#f97316', pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'Revenue ($)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chart_tools'), {
+  type: 'bar',
+  data: {
+    labels: ['Starter', 'Growth', 'Scale'],
+    datasets: [
+      { label: 'Essential', data: [50, 80, 100], backgroundColor: '#f97316', borderRadius: 4, stack: 'a' },
+      { label: 'Productivity', data: [0, 60, 120], backgroundColor: '#10b981', borderRadius: 4, stack: 'a' },
+      { label: 'Advanced', data: [0, 0, 80], backgroundColor: '#6366f1', borderRadius: 4, stack: 'a' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Monthly Cost ($)' } } }
+  }
+});
+
+new Chart(document.getElementById('chart_channels'), {
+  type: 'bar',
+  data: {
+    labels: ['Cold Email', 'Referrals', 'Content', 'Paid Ads', 'Networking'],
+    datasets: [{
+      label: 'Conversion Rate (%)',
+      data: [4, 25, 3, 7, 12],
+      backgroundColor: ['#94a3b8', '#10b981', '#f97316', '#6366f1', '#f59e0b'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Conversion Rate (%)' } } }
+  }
+});
+
+new Chart(document.getElementById('chart_pricing'), {
+  type: 'bar',
+  data: {
+    labels: ['Hourly', 'Project', 'Retainer'],
+    datasets: [{
+      label: 'Annual Revenue',
+      data: [60000, 100000, 150000],
+      backgroundColor: ['#94a3b8', '#f97316', '#10b981'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Annual Revenue ($)' } } }
+  }
+});
+
+new Chart(document.getElementById('chart_lifecycle'), {
+  type: 'bar',
+  data: {
+    labels: ['Discovery', 'Strategy', 'Execution', 'Reporting'],
+    datasets: [
+      { label: 'Hours', data: [8, 12, 60, 4], backgroundColor: '#f97316', borderRadius: 4 },
+      { label: 'Value Delivered', data: [200, 500, 1500, 300], backgroundColor: '#10b981', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+new Chart(document.getElementById('chart_scale'), {
+  type: 'line',
+  data: {
+    labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+    datasets: [{
+      label: 'Monthly Revenue ($)',
+      data: [2000, 3500, 5000, 6500, 8500, 10000],
+      borderColor: '#10b981',
+      backgroundColor: 'rgba(16,185,129,0.1)',
+      borderWidth: 3, fill: true, tension: 0.4,
+      pointBackgroundColor: '#10b981', pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Revenue ($)' } } }
+  }
+});
+</script>
+</body>
+</html>

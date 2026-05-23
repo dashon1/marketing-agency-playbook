@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Product Blueprint | The Ultimate System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0f172a;
+    --accent: #f97316;
+    --accent-dark: #ea580c;
+    --success: #10b981;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --text-2: #64748b;
+    --text-3: #94a3b8;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--surface-2);
+  }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 60px 0 50px;
+    background: var(--primary);
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(249,115,22,0.3), transparent 60%);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(249,115,22,0.2);
+    border: 1px solid rgba(249,115,22,0.4);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 42px; font-weight: 800;
+    line-height: 1.15; margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero-subtitle {
+    font-size: 18px; opacity: 0.9;
+    max-width: 540px; margin: 0 auto 30px;
+  }
+  .hero-offer {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 24px;
+    max-width: 500px; margin: 30px auto 0;
+    backdrop-filter: blur(10px);
+  }
+  .hero-offer p {
+    font-size: 14px; opacity: 0.9;
+    margin-bottom: 8px;
+  }
+  .hero-price {
+    font-size: 32px; font-weight: 800;
+    color: var(--accent);
+  }
+  .hero-price span {
+    font-size: 16px; font-weight: 400;
+    opacity: 0.7; text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  /* Product Preview */
+  .preview-section {
+    padding: 60px 0;
+    background: #fff;
+  }
+  .preview-header {
+    text-align: center; margin-bottom: 40px;
+  }
+  .preview-header h2 {
+    font-size: 28px; font-weight: 800;
+    color: var(--primary); margin-bottom: 12px;
+  }
+  .preview-header p {
+    color: var(--text-2); font-size: 16px;
+  }
+
+  .chapter-list {
+    list-style: none;
+    max-width: 560px; margin: 0 auto;
+  }
+  .chapter-item {
+    display: flex; gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-item:last-child { border: none; }
+  .chapter-num {
+    width: 40px; height: 40px;
+    background: var(--primary);
+    color: #fff; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .chapter-content h4 {
+    font-size: 16px; font-weight: 700;
+    color: var(--primary); margin-bottom: 4px;
+  }
+  .chapter-content p {
+    font-size: 13px; color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* Transformation Section */
+  .transform-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  }
+  .transform-header {
+    text-align: center; margin-bottom: 40px;
+  }
+  .transform-header h2 {
+    font-size: 28px; font-weight: 800;
+    color: var(--primary); margin-bottom: 12px;
+  }
+
+  .transform-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; max-width: 560px; margin: 0 auto;
+  }
+  .transform-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .transform-card h5 {
+    font-size: 14px; font-weight: 700;
+    color: var(--primary); margin-bottom: 8px;
+  }
+  .transform-card p {
+    font-size: 13px; color: var(--text-2);
+    line-height: 1.5;
+  }
+  .transform-icon {
+    width: 36px; height: 36px;
+    background: #fff7ed; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 60px 0;
+    background: var(--primary);
+    color: #fff; text-align: center;
+  }
+  .cta-section h2 {
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .cta-section p {
+    font-size: 16px; opacity: 0.9;
+    margin-bottom: 30px; max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff; font-size: 18px; font-weight: 700;
+    padding: 18px 48px; border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .cta-button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+  }
+
+  .cta-note {
+    margin-top: 16px;
+    font-size: 13px; opacity: 0.7;
+  }
+
+  /* Trust */
+  .trust-section {
+    padding: 40px 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+  }
+  .trust-items {
+    display: flex; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-2); font-size: 13px; font-weight: 500;
+  }
+  .trust-item svg { color: var(--success); }
+
+  /* Footer */
+  .footer {
+    padding: 30px 0;
+    text-align: center;
+    font-size: 13px; color: var(--text-3);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    .transform-grid { grid-template-columns: 1fr; }
+    .trust-items { flex-direction: column; align-items: center; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-content">
+    <span class="hero-badge">Free Download</span>
+    <h1>The Complete Digital Product Blueprint</h1>
+    <p class="hero-subtitle">Everything you need to build, launch, and scale a profitable digital product business in 2026 — without a team, without a big budget.</p>
+
+    <div class="hero-offer">
+      <p>Get instant access to the complete blueprint:</p>
+      <div class="hero-price">FREE <span>$47 value</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-section">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item">
+        <svg width="18" height="18" fill="currentColor"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Instant Download
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" fill="currentColor"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        No Email Required
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" fill="currentColor"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        100% Free Forever
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Preview Section -->
+<section class="preview-section">
+  <div class="container">
+    <div class="preview-header">
+      <h2>What's Inside This Blueprint</h2>
+      <p>A complete system for building your digital product business from scratch.</p>
+    </div>
+
+    <ul class="chapter-list">
+      <li class="chapter-item">
+        <div class="chapter-num">01</div>
+        <div class="chapter-content">
+          <h4>Finding Your Profitable Niche</h4>
+          <p>The 5-step framework to identify a profitable niche you can dominate — even with zero existing audience.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">02</div>
+        <div class="chapter-content">
+          <h4>Product Idea Validation</h4>
+          <p>How to test your idea before building anything. The $0 validation method that prevents wasted months.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">03</div>
+        <div class="chapter-content">
+          <h4>Building Your Minimum Viable Product</h4>
+          <p>The exact process to create your first digital product in 30 days — no technical skills required.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">04</div>
+        <div class="chapter-content">
+          <h4>Launch Strategy Blueprint</h4>
+          <p>Pre-launch, launch, and post-launch tactics that generate your first $1K within 30 days.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">05</div>
+        <div class="chapter-content">
+          <h4>Sales Page Psychology</h4>
+          <p>The psychological triggers that convert visitors into buyers — the exact structure we used to hit $10K in week one.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">06</div>
+        <div class="chapter-content">
+          <h4>Traffic Without a Budget</h4>
+          <p>Organic traffic strategies that compound over time — how to get 100K+ visitors without spending a dollar on ads.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">07</div>
+        <div class="chapter-content">
+          <h4>Scaling to $10K/Month</h4>
+          <p>The system we used to scale from $1K to $10K monthly — including automation, pricing, and product stack expansion.</p>
+        </div>
+      </li>
+      <li class="chapter-item">
+        <div class="chapter-num">08</div>
+        <div class="chapter-content">
+          <h4>Systems & Automation</h4>
+          <p>The exact tech stack and workflows that allow you to run a $10K/month business working just 4 hours per week.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Transformation Section -->
+<section class="transform-section">
+  <div class="container">
+    <div class="transform-header">
+      <h2>What You'll Transform</h2>
+    </div>
+
+    <div class="transform-grid">
+      <div class="transform-card">
+        <div class="transform-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h5>Time Freedom</h5>
+        <p>Build a business that earns money while you sleep, giving you time freedom within 90 days.</p>
+      </div>
+      <div class="transform-card">
+        <div class="transform-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h5>Financial Security</h5>
+        <p>Generate your first $1K within 30 days, scale to $5K-10K/month within 6 months.</p>
+      </div>
+      <div class="transform-card">
+        <div class="transform-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <h5>Skill Development</h5>
+        <p>Master digital product creation, marketing, and automation — skills that compound forever.</p>
+      </div>
+      <div class="transform-card">
+        <div class="transform-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.127-1.127a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h5>Lifestyle Design</h5>
+        <p>Work from anywhere, set your own schedule, and build a business around your life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Build Your Digital Product Business?</h2>
+    <p>Get the complete blueprint with all 8 chapters, templates, and action plans — completely free.</p>
+
+    <a href="#" class="cta-button">Get Free Access Now</a>
+
+    <p class="cta-note">No email required. Download instantly.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    © 2026 Digital Product Blueprint. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
